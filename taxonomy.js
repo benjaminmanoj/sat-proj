@@ -54,7 +54,7 @@ window.SATTaxonomy = {
     ],
     UNDERSTANDING: ["get-it", "kinda", "lost"], // labels in UI: "Get it now" / "Kinda" / "Still lost"
     GEMINI_MODEL: "gemini-2.0-flash",           // single source of truth for the default Gemini model (v1 endpoint)
-    OPENAI_MODEL: "gpt-4o"                       // single source of truth for the OpenAI model
+    OPENAI_MODEL: "gpt-4.1-mini"                 // single source of truth for the OpenAI model (vision-capable, cost-efficient; gpt-4o is being retired)
 };
 
 // ============================================

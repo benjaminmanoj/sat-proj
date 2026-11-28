@@ -60,7 +60,7 @@
                 b.classList.toggle('active', b === btn);
             });
             localStorage.setItem('sat_rw_default_model', model);
-            showToast('Default model set to ' + (model === 'openai' ? 'GPT-4o' : 'Gemini'));
+            showToast('Default model set to ' + (model === 'openai' ? 'GPT-4.1 mini' : 'Gemini'));
         });
     }
 
