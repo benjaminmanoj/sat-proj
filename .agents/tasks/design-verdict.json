@@ -1,0 +1,55 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": 1,
+      "severity": "HIGH",
+      "location": "AI tagging (ai-tagger.js) / Data model / supabase-sync.js field mapping",
+      "problem": "The AI result object key `confidence` is never mapped to the stored field `understanding`. The record has no `confidence` field. The field-mapping list omits this translation, so a coder may pass `confidence` through (leaving `understanding` empty) or invent a `confidence` column.",
+      "fix": "State explicitly that on accepting AI results the controller sets `question.understanding = result.confidence` (already validated against UNDERSTANDING), and that `confidence` exists only in the transient AI result object with no DB column."
+    },
+    {
+      "id": 2,
+      "severity": "MEDIUM",
+      "location": "Reconciliation paragraph (store.js + sync) vs. Edge cases",
+      "problem": "Reconciliation specifies writing the merged set back to localStorage only, but Edge cases claims 'next load reconciles localStorage into the cloud via upserts'. The two sections conflict on whether locally-newer rows are pushed back to Supabase.",
+      "fix": "Pick one rule. Recommended: after mergeById, write to localStorage, then if SupabaseSync.isEnabled() upsert every merged row newer than or absent from the remote copy back to Supabase (failures caught, non-blocking). Otherwise delete the cloud-upsert edge-case claim."
+    },
+    {
+      "id": 3,
+      "severity": "MEDIUM",
+      "location": "supabase-sync.js (deleteImage) / app-log.js edit-delete flow",
+      "problem": "deleteImage(url) is exposed but never called. Deleting a question or replacing an attached image leaves orphaned objects in the public question-images bucket; the cleanup flow is unspecified, and deleteImage only applies to Storage URLs not base64 fallbacks.",
+      "fix": "Specify: on delete, if imageUrl is a Supabase Storage URL (not a data: URL) call deleteImage best-effort (warn on failure, delete proceeds); base64 URLs need no cleanup; define or scope-out image-replace-on-edit cleanup."
+    },
+    {
+      "id": 4,
+      "severity": "NIT",
+      "location": "supabase-sync.js field-mapping sentence",
+      "problem": "The date->date_logged mapping (and createdAt/updatedAt) is implied by the schema comment but not listed with the other camelCase->snake_case mappings.",
+      "fix": "Add q.date <-> date_logged, q.createdAt <-> created_at, q.updatedAt <-> updated_at to the explicit mapping list."
+    },
+    {
+      "id": 5,
+      "severity": "NIT",
+      "location": "AI client validation step 4 / Input validation rules",
+      "problem": "Length caps are stated as 'e.g. 2000 chars' for specificError/explanation/source_other/notes, making the limit an example rather than a binding rule open to divergent interpretation.",
+      "fix": "Fix exact caps as rules (e.g. specificError <=500, explanation <=2000, source_other <=200, notes <=2000) and drop 'e.g.'."
+    },
+    {
+      "id": 6,
+      "severity": "NIT",
+      "location": "AI client validation step 5",
+      "problem": "Invalid confidence defaults to a real value ('kinda') while invalid skill is cleared to empty; the asymmetry is unexplained.",
+      "fix": "Add one line of rationale: the understanding toggle has no empty state and the user can override immediately, so confidence defaults to 'kinda' rather than empty."
+    },
+    {
+      "id": 7,
+      "severity": "NIT",
+      "location": "Input validation rules (uploaded image)",
+      "problem": "Max pre-compression upload size is given as '~15MB' approximately, with no exact threshold or reject toast text.",
+      "fix": "Pin an exact byte threshold (e.g. 15 * 1024 * 1024) and the exact reject toast message."
+    }
+  ],
+  "reviewDoc": "/Users/benjaminmanoj/Documents/sat proj/sat-rw-tracker/.agents/tasks/design-review.md"
+}
