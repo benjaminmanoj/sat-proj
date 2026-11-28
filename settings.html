@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT R&amp;W Tracker - Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Page Header -->
+        <header class="page-header">
+            <h1 class="page-title">Settings</h1>
+            <nav class="top-nav">
+                <a href="index.html" class="nav-tab">Log Question</a>
+                <a href="analysis.html" class="nav-tab">Analysis</a>
+                <a href="settings.html" class="nav-tab active">Settings</a>
+            </nav>
+        </header>
+
+        <div class="settings-grid">
+            <!-- AI API key -->
+            <section class="settings-tile">
+                <h2>AI API Key</h2>
+                <p>Used for auto-tagging screenshots. Stored only in this browser (localStorage) and never sent anywhere except the AI provider you choose.</p>
+                <label for="api-key-input">API key</label>
+                <input type="password" id="api-key-input" placeholder="Paste your API key...">
+                <button type="button" class="settings-btn" id="save-api-key">Save Key</button>
+            </section>
+
+            <!-- Default model -->
+            <section class="settings-tile">
+                <h2>Default AI Model</h2>
+                <p>Which provider the Analyze button uses by default.</p>
+                <div class="model-toggle" id="default-model-toggle">
+                    <button type="button" class="model-btn active" data-model="gemini">Gemini</button>
+                    <button type="button" class="model-btn" data-model="openai">GPT-4o</button>
+                </div>
+            </section>
+
+            <!-- Cloud sync status -->
+            <section class="settings-tile">
+                <h2>Cloud Sync</h2>
+                <p>Supabase keeps your questions synced across devices. Configure it in config.js.</p>
+                <div class="sync-status" id="sync-status">Checking...</div>
+            </section>
+
+            <!-- Backup -->
+            <section class="settings-tile">
+                <h2>Backup &amp; Restore</h2>
+                <p>Export your questions to a JSON file, or import a backup. Importing merges and never overwrites existing entries.</p>
+                <button type="button" class="settings-btn secondary" id="export-btn">Export to JSON</button>
+                <label class="settings-file-label" for="import-input">Import from JSON</label>
+                <input type="file" id="import-input" accept="application/json,.json" hidden>
+            </section>
+
+            <!-- Danger zone -->
+            <section class="settings-tile">
+                <h2>Reset</h2>
+                <p>Clears all locally stored questions and settings in this browser. Cloud rows are not touched.</p>
+                <button type="button" class="settings-btn danger" id="reset-btn">Reset Local Data</button>
+            </section>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Config (create from config.example.js; may 404, which is fine) -->
+    <script src="config.js"></script>
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="taxonomy.js"></script>
+    <script src="supabase-sync.js"></script>
+    <script src="ai-tagger.js"></script>
+    <script src="store.js"></script>
+    <script src="app-settings.js"></script>
+</body>
+</html>

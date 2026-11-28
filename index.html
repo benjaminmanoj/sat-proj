@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT R&amp;W Tracker - Log a Question</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Page Header -->
+        <header class="page-header">
+            <h1 class="page-title">Log a Question</h1>
+            <nav class="top-nav">
+                <a href="index.html" class="nav-tab active">Log Question</a>
+                <a href="analysis.html" class="nav-tab">Analysis</a>
+                <a href="settings.html" class="nav-tab">Settings</a>
+            </nav>
+        </header>
+
+        <!-- Log Question Card -->
+        <section class="log-question-card">
+            <div class="log-question-layout">
+                <!-- Left: Upload zone -->
+                <div class="screenshot-side">
+                    <input type="file" id="screenshot-input" accept="image/*" hidden>
+                    <div class="upload-zone-large" id="upload-zone">
+                        <div class="upload-icon-large">+</div>
+                        <p class="upload-text">Drop screenshot here</p>
+                        <p class="upload-subtext">click to upload, or paste from clipboard</p>
+                    </div>
+                    <div class="screenshot-preview-large hidden" id="screenshot-preview">
+                        <img id="preview-image" alt="Question screenshot">
+                        <button type="button" class="remove-screenshot-large" id="remove-screenshot" aria-label="Remove image">&times;</button>
+                    </div>
+                </div>
+
+                <!-- Right: Model toggle + Analyze + editable form -->
+                <div class="analysis-side">
+                    <div class="analysis-header">
+                        <h2>Question Analysis</h2>
+                        <div class="header-buttons">
+                            <div class="model-toggle" id="model-toggle">
+                                <button type="button" class="model-btn active" data-model="gemini">Gemini</button>
+                                <button type="button" class="model-btn" data-model="openai">GPT-4o</button>
+                            </div>
+                            <button type="button" class="analyze-btn" id="analyze-btn">Analyze</button>
+                        </div>
+                    </div>
+
+                    <div class="analysis-status" id="analysis-status"></div>
+
+                    <!-- Shown when no API key is configured -->
+                    <div class="api-key-missing hidden" id="api-key-missing">
+                        No AI API key set. Add one in <a href="settings.html">Settings</a> to enable auto-tagging, or fill in the fields below manually.
+                    </div>
+
+                    <!-- Editable form -->
+                    <div class="question-form" id="question-form">
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label for="field-domain">Domain</label>
+                                <select id="field-domain">
+                                    <option value="">Select a domain...</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label for="field-skill">Skill</label>
+                                <select id="field-skill" disabled>
+                                    <option value="">Select a domain first</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label for="field-source">Source</label>
+                                <select id="field-source">
+                                    <option value="">Select a source...</option>
+                                </select>
+                            </div>
+                            <div class="field-group hidden" id="source-other-group">
+                                <label for="field-source-other">Source (other)</label>
+                                <input type="text" id="field-source-other" placeholder="Name the source...">
+                            </div>
+                        </div>
+
+                        <div class="field-group full">
+                            <label for="field-specific-error">Specific error / knowledge gap</label>
+                            <input type="text" id="field-specific-error" placeholder="e.g. confused independent vs. dependent clause">
+                        </div>
+
+                        <div class="field-group full">
+                            <label for="field-explanation">Explanation</label>
+                            <textarea id="field-explanation" placeholder="What the question tests and why it was missed..."></textarea>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label for="field-why-missed">Why missed</label>
+                                <select id="field-why-missed">
+                                    <option value="">Select a reason...</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label>Understanding</label>
+                                <div class="understanding-toggle" id="understanding-toggle">
+                                    <button type="button" class="understanding-btn" data-level="get-it">Get it now</button>
+                                    <button type="button" class="understanding-btn" data-level="kinda">Kinda</button>
+                                    <button type="button" class="understanding-btn" data-level="lost">Still lost</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="field-group full">
+                            <label for="field-notes">Notes</label>
+                            <textarea id="field-notes" placeholder="Anything else to remember..."></textarea>
+                        </div>
+
+                        <button type="button" class="save-question-btn" id="save-question-btn">Save Question</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Domain pie-chart card -->
+        <section class="pie-chart-card">
+            <h2>Missed by Domain</h2>
+            <div class="pie-chart-container">
+                <canvas id="home-pie-chart" width="192" height="192"></canvas>
+                <div class="pie-tooltip hidden" id="pie-tooltip"></div>
+            </div>
+            <div class="pie-legend" id="home-pie-legend"></div>
+        </section>
+
+        <!-- Logged questions -->
+        <section class="questions-card">
+            <div class="questions-header">
+                <h2>Logged Questions</h2>
+                <div class="filter-buttons" id="filter-buttons">
+                    <button type="button" class="filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="week">This Week</button>
+                </div>
+            </div>
+            <div class="questions-list" id="questions-list">
+                <div class="empty-state">No wrong questions logged yet</div>
+            </div>
+        </section>
+
+        <!-- Edit / delete modal -->
+        <div class="modal-overlay hidden" id="edit-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Edit Question</h3>
+                    <button type="button" class="modal-close" id="edit-modal-close" aria-label="Close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="edit-id">
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="edit-domain">Domain</label>
+                            <select id="edit-domain">
+                                <option value="">Select a domain...</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label for="edit-skill">Skill</label>
+                            <select id="edit-skill" disabled>
+                                <option value="">Select a domain first</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="edit-source">Source</label>
+                            <select id="edit-source">
+                                <option value="">Select a source...</option>
+                            </select>
+                        </div>
+                        <div class="field-group hidden" id="edit-source-other-group">
+                            <label for="edit-source-other">Source (other)</label>
+                            <input type="text" id="edit-source-other" placeholder="Name the source...">
+                        </div>
+                    </div>
+                    <div class="field-group full">
+                        <label for="edit-specific-error">Specific error / knowledge gap</label>
+                        <input type="text" id="edit-specific-error">
+                    </div>
+                    <div class="field-group full">
+                        <label for="edit-explanation">Explanation</label>
+                        <textarea id="edit-explanation"></textarea>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="edit-why-missed">Why missed</label>
+                            <select id="edit-why-missed">
+                                <option value="">Select a reason...</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label>Understanding</label>
+                            <div class="understanding-toggle" id="edit-understanding-toggle">
+                                <button type="button" class="understanding-btn" data-level="get-it">Get it now</button>
+                                <button type="button" class="understanding-btn" data-level="kinda">Kinda</button>
+                                <button type="button" class="understanding-btn" data-level="lost">Still lost</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-group full">
+                        <label for="edit-notes">Notes</label>
+                        <textarea id="edit-notes"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="modal-btn danger" id="edit-delete">Delete</button>
+                    <div class="action-spacer"></div>
+                    <button type="button" class="modal-btn secondary" id="edit-cancel">Cancel</button>
+                    <button type="button" class="modal-btn primary" id="edit-save">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Config (create from config.example.js; may 404, which is fine) -->
+    <script src="config.js"></script>
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="taxonomy.js"></script>
+    <script src="supabase-sync.js"></script>
+    <script src="ai-tagger.js"></script>
+    <script src="store.js"></script>
+    <script src="app-log.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT R&amp;W Tracker - Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Page Header -->
+        <header class="page-header">
+            <h1 class="page-title">Analysis</h1>
+            <nav class="top-nav">
+                <a href="index.html" class="nav-tab">Log Question</a>
+                <a href="analysis.html" class="nav-tab active">Analysis</a>
+                <a href="settings.html" class="nav-tab">Settings</a>
+            </nav>
+        </header>
+
+        <!-- Empty state (shown when zero questions) -->
+        <div class="empty-state hidden" id="empty-state">
+            No questions logged yet. Head to <a href="index.html" style="color: var(--accent-green);">Log a Question</a> to start tracking.
+        </div>
+
+        <!-- Analysis content -->
+        <div id="analysis-content">
+            <!-- Domain pie chart -->
+            <section class="pie-chart-card">
+                <h2>Missed by Domain</h2>
+                <div class="pie-chart-container">
+                    <canvas id="domain-pie-chart" width="192" height="192"></canvas>
+                    <div class="pie-tooltip hidden" id="pie-tooltip"></div>
+                </div>
+                <div class="pie-legend" id="domain-pie-legend"></div>
+            </section>
+
+            <!-- Weakest areas highlight -->
+            <section class="weakest-section">
+                <h2>Weakest Areas</h2>
+                <div class="weakest-grid">
+                    <div class="weakest-col">
+                        <h3>Top Domains</h3>
+                        <div id="weakest-domains"></div>
+                    </div>
+                    <div class="weakest-col">
+                        <h3>Top Skills</h3>
+                        <div id="weakest-skills"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Breakdowns -->
+            <div class="analysis-grid">
+                <section class="breakdown-section">
+                    <h2>By Domain</h2>
+                    <div class="breakdown-list" id="domain-breakdown"></div>
+                </section>
+                <section class="breakdown-section">
+                    <h2>By Skill</h2>
+                    <div class="breakdown-list" id="skill-breakdown"></div>
+                </section>
+                <section class="breakdown-section">
+                    <h2>Why Missed</h2>
+                    <div class="breakdown-list" id="why-missed-breakdown"></div>
+                </section>
+                <section class="breakdown-section">
+                    <h2>By Source</h2>
+                    <div class="breakdown-list" id="source-breakdown"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Config (create from config.example.js; may 404, which is fine) -->
+    <script src="config.js"></script>
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="taxonomy.js"></script>
+    <script src="supabase-sync.js"></script>
+    <script src="ai-tagger.js"></script>
+    <script src="store.js"></script>
+    <script src="app-analysis.js"></script>
+</body>
+</html>
