@@ -1,7 +1,0 @@
-{
-  "task_id": "task-sat-rw-tracker",
-  "task_description": "Build the SAT Reading & Writing wrong-question tracker: a standalone three-page static web app (Log a Question, Analysis, Settings) adapted from the mcatproj reference for stack/UI patterns. Students upload a screenshot of a missed SAT R&W question, a user-selectable vision model (Gemini gemini-2.0-flash or OpenAI gpt-4o, user's own key) auto-tags it into the official College Board domain/skill, infers the source, and writes an explanation; the user reviews/edits, picks a why-missed reason, and saves. Data persists to Supabase wrong_questions with a localStorage fallback and reconciliation; the Analysis page compiles weakness breakdowns by domain, skill, why-missed, and source with a canvas pie chart. Must degrade gracefully with no config.js and no API key. Fresh standalone git repo on branch main, config.js gitignored, no remote.",
-  "status": "completed",
-  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003"],
-  "blocked_reason": null
-}
