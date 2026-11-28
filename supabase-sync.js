@@ -8,7 +8,12 @@ function getSupabaseUrl() {
 }
 
 function getSupabaseKey() {
-    return window.APP_CONFIG?.SUPABASE_ANON_KEY || localStorage.getItem('supabase_key') || '';
+    // SUPABASE_KEY is the current publishable key (sb_publishable_...).
+    // SUPABASE_ANON_KEY is the legacy name, still accepted for older config.js files.
+    return window.APP_CONFIG?.SUPABASE_KEY
+        || window.APP_CONFIG?.SUPABASE_ANON_KEY
+        || localStorage.getItem('supabase_key')
+        || '';
 }
 
 const USER_ID = 'default_user';
@@ -44,7 +49,7 @@ function configureSupabase(url, key) {
     if (!window.APP_CONFIG?.SUPABASE_URL) {
         localStorage.setItem('supabase_url', url);
     }
-    if (!window.APP_CONFIG?.SUPABASE_ANON_KEY) {
+    if (!window.APP_CONFIG?.SUPABASE_KEY && !window.APP_CONFIG?.SUPABASE_ANON_KEY) {
         localStorage.setItem('supabase_key', key);
     }
     return initSupabase(url, key);
@@ -211,7 +216,7 @@ window.SupabaseSync = {
 // Auto-init on load
 document.addEventListener('DOMContentLoaded', () => {
     const url = window.APP_CONFIG?.SUPABASE_URL || localStorage.getItem('supabase_url');
-    const key = window.APP_CONFIG?.SUPABASE_ANON_KEY || localStorage.getItem('supabase_key');
+    const key = window.APP_CONFIG?.SUPABASE_KEY || window.APP_CONFIG?.SUPABASE_ANON_KEY || localStorage.getItem('supabase_key');
     if (url && key) {
         initSupabase(url, key);
     }

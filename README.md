@@ -21,10 +21,16 @@ bundler, or build step:
    cp config.example.js config.js
    ```
 
-   Then edit `config.js` and set `SUPABASE_URL` and `SUPABASE_ANON_KEY`
-   (Supabase dashboard → Project Settings → API). `config.js` is gitignored and
-   must **never** be committed. The app works fully without it (see
-   [Capability tiers](#capability-tiers)).
+   Then edit `config.js` and set `SUPABASE_URL` and `SUPABASE_KEY`
+   (Supabase dashboard → Project Settings → API Keys). Use the **publishable**
+   key (`sb_publishable_...`), which is the frontend-safe, low-privilege key —
+   access is still controlled by your Row Level Security policies. **Never** put
+   the **secret** key (`sb_secret_...`) here; it bypasses RLS and must stay
+   server-side only. (Older projects still have a legacy `anon` key, which also
+   works until Supabase retires it at the end of 2026; the app accepts it under
+   the legacy `SUPABASE_ANON_KEY` name too, but prefer the publishable key.)
+   `config.js` is gitignored and must **never** be committed. The app works
+   fully without it (see [Capability tiers](#capability-tiers)).
 
 2. **Database schema.** In the Supabase dashboard, open the SQL editor and run
    the contents of `supabase-schema.sql`. This creates the table, row-level
