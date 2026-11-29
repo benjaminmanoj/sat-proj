@@ -1,4 +1,6 @@
-config.js
+# config.js is committed on purpose: it holds only the public Supabase URL +
+# PUBLISHABLE key (sb_publishable_...), which are safe in client-side code
+# (access is governed by Row Level Security). NEVER put the secret key here.
 node_modules/
 .DS_Store
 Thumbs.db
